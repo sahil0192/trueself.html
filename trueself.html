@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrueSelf v2 - Functional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBF9F6',
+                        charcoal: '#0F1724',
+                        gold: '#C9A66B',
+                        grey: '#E6E9ED',
+                        softgrey: '#52525B'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        [contenteditable]:focus { outline: none; }
+        
+        /* Utility to hide views */
+        .hidden-view { display: none !important; }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans h-screen flex overflow-hidden">
+
+    <aside id="sidebar" class="w-64 bg-white border-r border-grey hidden md:flex flex-col p-6 z-20">
+        <h2 class="text-2xl font-serif font-bold text-charcoal mb-8 tracking-tight cursor-pointer" onclick="switchTab('today')">TrueSelf.</h2>
+        
+        <nav class="flex-1 space-y-2">
+            <button onclick="switchTab('today')" id="btn-today" class="w-full flex items-center gap-3 text-gold font-medium bg-cream p-3 rounded-lg transition text-left">
+                <span>📝 Today</span>
+            </button>
+            <button onclick="switchTab('calendar')" id="btn-calendar" class="w-full flex items-center gap-3 text-softgrey hover:text-charcoal hover:bg-gray-50 p-3 rounded-lg transition text-left">
+                <span>📅 Calendar</span>
+            </button>
+            <button onclick="alert('Search coming in v3! For now, just breathe. 😉')" class="w-full flex items-center gap-3 text-softgrey hover:text-charcoal hover:bg-gray-50 p-3 rounded-lg transition text-left">
+                <span>🔍 Search</span>
+            </button>
+        </nav>
+
+        <div class="mt-auto pt-6 border-t border-grey space-y-3">
+             <button onclick="downloadEntry()" class="w-full py-2 border border-grey text-softgrey text-xs rounded hover:border-gold hover:text-gold transition">
+                ⬇ Download Entry
+            </button>
+            <p class="text-xs text-gray-400 text-center">Private & Encrypted</p>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col relative h-full">
+        
+        <header class="h-16 flex-none flex items-center justify-between px-6 md:px-12 border-b border-transparent">
+            <button onclick="toggleSidebar()" class="md:hidden text-2xl text-softgrey">☰</button>
+            <div class="flex-1"></div>
+            <div class="flex gap-4 items-center">
+                <span id="saveStatus" class="text-xs text-gold font-medium opacity-0 transition-opacity duration-500">
+                    Autosaved
+                </span>
+                <button onclick="toggleAI()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-grey hover:border-gold hover:text-gold transition bg-white shadow-sm text-sm font-medium">
+                    ✨ Ask Companion
+                </button>
+            </div>
+        </header>
+
+        <div id="view-today" class="flex-1 overflow-y-auto px-6 md:px-20 pb-20 fade-in">
+            <div class="max-w-3xl mx-auto mt-6">
+                <div class="mb-6">
+                    <h1 id="greeting" class="text-3xl md:text-4xl font-serif font-bold text-charcoal mb-2">Hello, Sahil.</h1>
+                    <p class="text-softgrey text-lg italic font-serif">Speak to your truest self.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-grey min-h-[60vh] p-8 md:p-12 relative cursor-text" onclick="document.getElementById('editor').focus()">
+                    <div id="dateTag" class="absolute top-8 right-12 text-xs font-bold text-gray-300 uppercase tracking-widest">DEC 14</div>
+                    <div id="editor" contenteditable="true" class="w-full h-full text-lg md:text-xl leading-relaxed font-serif text-charcoal placeholder-gray-300 outline-none" placeholder="Start writing here..."></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-calendar" class="hidden-view flex-1 overflow-y-auto px-6 md:px-20 pb-20 fade-in">
+            <div class="max-w-4xl mx-auto mt-10">
+                <h2 class="text-2xl font-serif font-bold text-charcoal mb-6">Your Journey</h2>
+                
+                <div class="grid grid-cols-7 gap-4 text-center mb-4 text-softgrey text-sm font-medium">
+                    <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>
